@@ -1,0 +1,17 @@
+{
+  "name": "Aljabar Linear",
+  "slug": "aljabar-linear",
+  "description": "Materi, lab simulasi, dan latihan soal aljabar linear: matriks, SPL, determinan, ruang vektor, eigen, dan transformasi linear.",
+  "type": "module",
+  "order": 0,
+  "version": "1.0.0",
+  "is_restricted": false,
+  "authors": [],
+  "tags": [
+    "aljabar-linear",
+    "matriks",
+    "vektor",
+    "eigen",
+    "simulasi"
+  ]
+}
