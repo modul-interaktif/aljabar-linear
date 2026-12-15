@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modul 1: Matriks Dasar · Aljabar Linear</title>
+<meta name="description" content="Notasi, jenis-jenis matriks, transpos, dan operasi dasar.">
+<script>try{var t=JSON.parse(localStorage.getItem("alin:v1:theme"));document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Fraunces:opsz,wght,SOFT@9..144,600..700,0..100&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+</head>
+<body>
+<a class="skip" href="#main">Lompat ke konten</a>
+<header class="site-header"><div class="wrap nav">
+<a class="logo" href="../../index.html"><i>[ ]</i>Aljabar Linear</a>
+<nav class="nav-links" id="nav-links" aria-label="Utama"><a href="../../materi/index.html" aria-current="page">Materi</a><a href="../../lab/index.html">Lab</a><a href="../../latihan/index.html">Latihan</a><a href="../../rangkuman/index.html">Rangkuman</a>
+<button class="icon-btn theme-btn" type="button" aria-pressed="false" aria-label="Ganti tema"><svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg><svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><span class="sr-only theme-label">Tema</span></button>
+</nav>
+<button class="icon-btn menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Buka menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main id="main" class="">
+
+<div class="read-bar" aria-hidden="true"><i></i></div>
+<div class="wrap"><div class="mod-head"><span class="n">01</span><span class="margin-note">Bagian A · Mesin Hitung</span><h1>Matriks Dasar</h1><p class="lead" style="margin-bottom:.4rem">Membaca, menulis, dan menghitung dengan matriks: dari notasi sampai perkalian.</p><div class="meta"><span class="chip">±25 menit baca</span><a class="chip" href="../../lab/kalkulator/index.html">Lab: Kalkulator Matriks</a><a class="chip" href="../../latihan/sesi/index.html?m=1">Latihan</a></div></div>
+<div class="reading-layout">
+<nav class="toc" aria-label="Daftar isi"><h4>Di halaman ini</h4><ol><li><a href="#notasi">Notasi dan ukuran</a></li><li><a href="#jenis">Jenis-jenis matriks</a></li><li><a href="#operasi">Penjumlahan dan skalar</a></li><li><a href="#perkalian">Perkalian matriks</a></li><li><a href="#transpos">Transpos</a></li><li><a href="#rangkuman">Rangkuman</a></li></ol></nav>
+<article class="reading" data-modul="1">
+<details class="toc-mobile card" style="padding:.4rem 1rem"><summary>Daftar isi</summary><ol><li><a href="#notasi">Notasi dan ukuran</a></li><li><a href="#jenis">Jenis-jenis matriks</a></li><li><a href="#operasi">Penjumlahan dan skalar</a></li><li><a href="#perkalian">Perkalian matriks</a></li><li><a href="#transpos">Transpos</a></li><li><a href="#rangkuman">Rangkuman</a></li></ol></details>
+<aside class="callout callout--rangkum"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><b class="callout__title">Di bab ini kamu akan</b><div class="callout__body"><ul><li>Menyebutkan ordo dan entri suatu matriks.</li><li>Mengenali matriks persegi, diagonal, identitas, segitiga, dan simetris.</li><li>Menjumlahkan matriks dan mengalikannya dengan skalar.</li><li>Mengalikan dua matriks dan memeriksa apakah hasil kalinya terdefinisi.</li><li>Menentukan transpos dan memakai sifat (AB)ᵀ = BᵀAᵀ.</li></ul></div></aside>
+<section id="notasi"><h2>Notasi dan ukuran</h2>
+<aside class="callout callout--intuisi"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span><b class="callout__title">Intuisi</b><div class="callout__body"><p>Matriks mirip tabel nilai di spreadsheet: tiap baris adalah satu entitas, tiap kolom satu atribut. Perbedaannya, aljabar linear memberi aturan untuk menghitung dengan seluruh tabel sekaligus.</p></div></aside>
+<aside class="callout callout--definisi"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13"/></svg></span><b class="callout__title">Definisi 1.1</b><div class="callout__body"><p><span class="term" data-term="matriks">Matriks</span> berordo $m\times n$ adalah susunan bilangan dalam $m$ baris dan $n$ kolom. Entri pada baris ke-$i$ dan kolom ke-$j$ ditulis $a_{ij}$, sehingga $A=(a_{ij})$. <span class="term" data-term="ordo">Ordo</span> ditulis baris × kolom.</p></div></aside>
+<aside class="callout callout--contoh"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg></span><b class="callout__title">Contoh 1.1</b><div class="callout__body"><p>Diberikan $A=\begin{pmatrix}2&-1&0\\3&5&4\end{pmatrix}$. Matriks ini memiliki 2 baris dan 3 kolom, jadi ordonya $2\times 3$. Entri $a_{12}=-1$ (baris 1, kolom 2) dan $a_{23}=4$ (baris 2, kolom 3).</p></div></aside>
+<aside class="callout callout--awas"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18v.01"/></svg></span><b class="callout__title">Perhatikan</b><div class="callout__body"><p>Urutan indeks selalu <em>baris dulu, kolom kemudian</em>. Matriks $2\times 3$ tidak sama dengan matriks $3\times 2$, walaupun jumlah entrinya sama.</p></div></aside></section>
+<section id="jenis"><h2>Jenis-jenis matriks</h2>
+<p>Beberapa bentuk matriks muncul terus di bab-bab berikutnya, jadi ada baiknya dikenali sejak awal.</p>
+<table><thead><tr><th>Jenis</th><th>Ciri</th><th>Contoh</th></tr></thead><tbody>
+<tr><td>Persegi</td><td>$m=n$</td><td>$\begin{pmatrix}1&2\\3&4\end{pmatrix}$</td></tr>
+<tr><td>Diagonal</td><td>entri di luar diagonal utama nol</td><td>$\begin{pmatrix}3&0\\0&-2\end{pmatrix}$</td></tr>
+<tr><td>Identitas $I$</td><td>diagonal bernilai 1, lainnya 0</td><td>$\begin{pmatrix}1&0\\0&1\end{pmatrix}$</td></tr>
+<tr><td>Segitiga atas</td><td>entri di bawah diagonal nol</td><td>$\begin{pmatrix}1&2\\0&4\end{pmatrix}$</td></tr>
+<tr><td>Segitiga bawah</td><td>entri di atas diagonal nol</td><td>$\begin{pmatrix}1&0\\5&4\end{pmatrix}$</td></tr>
+<tr><td><span class="term" data-term="simetris">Simetris</span></td><td>$A=A^T$</td><td>$\begin{pmatrix}1&7\\7&4\end{pmatrix}$</td></tr>
+</tbody></table>
+<aside class="callout callout--contoh"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg></span><b class="callout__title">Contoh 1.2</b><div class="callout__body"><p>Apakah $B=\begin{pmatrix}1&2&3\\2&4&5\\3&5&6\end{pmatrix}$ simetris? Bandingkan $b_{ij}$ dengan $b_{ji}$: $b_{12}=b_{21}=2$, $b_{13}=b_{31}=3$, $b_{23}=b_{32}=5$. Semua pasangan sama, jadi $B$ simetris.</p></div></aside>
+<div class="widget" data-widget="matriks-jenis" ><span class="wtitle">Coba sendiri: kenali jenis matriks</span></div></section>
+<section id="operasi"><h2>Penjumlahan dan perkalian dengan skalar</h2>
+<aside class="callout callout--definisi"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13"/></svg></span><b class="callout__title">Definisi 1.2</b><div class="callout__body"><p>Jika $A$ dan $B$ berordo sama, maka $(A+B)_{ij}=a_{ij}+b_{ij}$. Untuk skalar $k$, $(kA)_{ij}=k\,a_{ij}$. Matriks yang ordonya berbeda tidak dapat dijumlahkan.</p></div></aside>
+<aside class="callout callout--contoh"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg></span><b class="callout__title">Contoh 1.3</b><div class="callout__body"><p>Misalkan $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ dan $B=\begin{pmatrix}0&-1\\5&2\end{pmatrix}$.</p>
+<p>$A+B=\begin{pmatrix}1&1\\8&6\end{pmatrix}$, $\;3A=\begin{pmatrix}3&6\\9&12\end{pmatrix}$.</p>
+<p>Untuk $2A-B$: $2A=\begin{pmatrix}2&4\\6&8\end{pmatrix}$, lalu kurangkan $B$ entri demi entri: $\begin{pmatrix}2-0&4-(-1)\\6-5&8-2\end{pmatrix}=\begin{pmatrix}2&5\\1&6\end{pmatrix}$.</p></div></aside></section>
+<section id="perkalian"><h2>Perkalian matriks</h2>
+<aside class="callout callout--intuisi"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span><b class="callout__title">Intuisi</b><div class="callout__body"><p>Entri hasil kali adalah <em>baris kali kolom</em>: ambil satu baris dari matriks pertama, satu kolom dari matriks kedua, kalikan pasangan entrinya, lalu jumlahkan. Karena itu banyak kolom matriks pertama harus sama dengan banyak baris matriks kedua.</p></div></aside>
+<aside class="callout callout--definisi"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13"/></svg></span><b class="callout__title">Definisi 1.3</b><div class="callout__body"><p>Jika $A$ berordo $m\times n$ dan $B$ berordo $n\times p$, maka $AB$ berordo $m\times p$ dengan
+$$(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}.$$</p></div></aside>
+<aside class="callout callout--contoh"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg></span><b class="callout__title">Contoh 1.4</b><div class="callout__body"><p>Misalkan $A=\begin{pmatrix}1&2&0\\3&-1&4\end{pmatrix}$ ($2\times 3$) dan $B=\begin{pmatrix}2&1\\0&3\\5&-2\end{pmatrix}$ ($3\times 2$). Hasil kalinya berordo $2\times 2$.</p>
+<p>$(AB)_{11}=1\cdot2+2\cdot0+0\cdot5=2$<br>$(AB)_{12}=1\cdot1+2\cdot3+0\cdot(-2)=7$<br>$(AB)_{21}=3\cdot2+(-1)\cdot0+4\cdot5=26$<br>$(AB)_{22}=3\cdot1+(-1)\cdot3+4\cdot(-2)=-8$</p>
+<p>Jadi $AB=\begin{pmatrix}2&7\\26&-8\end{pmatrix}$.</p></div></aside>
+<div class="widget" data-widget="perkalian" ><span class="wtitle">Coba sendiri: sorot baris × kolom</span></div>
+<aside class="callout callout--awas"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18v.01"/></svg></span><b class="callout__title">Perhatikan</b><div class="callout__body"><p>Perkalian matriks <em>tidak komutatif</em>. Untuk $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ dan $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$:</p>
+<p>$AB=\begin{pmatrix}2&1\\4&3\end{pmatrix}$ sedangkan $BA=\begin{pmatrix}3&4\\1&2\end{pmatrix}$.</p>
+<p>Bahkan bila $AB$ terdefinisi, $BA$ belum tentu terdefinisi.</p></div></aside>
+<aside class="callout callout--coba"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></span><b class="callout__title">Coba di Lab</b><div class="callout__body"><p>Cocokkan hasil hitung tanganmu dengan kalkulator yang memakai pecahan eksak.</p><p><a class="btn btn--small" href="../../lab/kalkulator/index.html?A=1,2,0;3,-1,4&B=2,1;0,3;5,-2&op=mul">Buka Kalkulator Matriks</a></p></div></aside></section>
+<section id="transpos"><h2>Transpos</h2>
+<aside class="callout callout--definisi"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13"/></svg></span><b class="callout__title">Definisi 1.4</b><div class="callout__body"><p><span class="term" data-term="transpos">Transpos</span> dari $A$ berordo $m\times n$ adalah matriks $A^T$ berordo $n\times m$ dengan $(A^T)_{ij}=a_{ji}$. Baris menjadi kolom.</p></div></aside>
+<aside class="callout callout--teorema"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><b class="callout__title">Teorema 1.1</b><div class="callout__body"><p>Untuk matriks yang ordonya sesuai: (a) $(A^T)^T=A$; (b) $(A+B)^T=A^T+B^T$; (c) $(kA)^T=kA^T$; (d) $(AB)^T=B^TA^T$.</p></div></aside>
+<aside class="callout callout--contoh"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg></span><b class="callout__title">Contoh 1.5</b><div class="callout__body"><p>Dari Contoh 1.4, $A^T=\begin{pmatrix}1&3\\2&-1\\0&4\end{pmatrix}$ dan $B^T=\begin{pmatrix}2&0&5\\1&3&-2\end{pmatrix}$.</p>
+<p>Periksa (d): $B^TA^T=\begin{pmatrix}2\cdot1+0\cdot2+5\cdot0&2\cdot3+0\cdot(-1)+5\cdot4\\1\cdot1+3\cdot2-2\cdot0&1\cdot3+3\cdot(-1)-2\cdot4\end{pmatrix}=\begin{pmatrix}2&26\\7&-8\end{pmatrix}$, yaitu transpos dari $AB=\begin{pmatrix}2&7\\26&-8\end{pmatrix}$. Urutannya terbalik, dan itu memang aturannya.</p></div></aside>
+<aside class="callout callout--awas"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18v.01"/></svg></span><b class="callout__title">Perhatikan</b><div class="callout__body"><p>Pada (d), urutan faktor <em>terbalik</em>: $(AB)^T=B^TA^T$, bukan $A^TB^T$. Pola yang sama muncul lagi pada invers di Modul 2.</p></div></aside></section>
+<section id="rangkuman"><h2>Rangkuman</h2><aside class="callout callout--rangkum"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><b class="callout__title">Poin penting</b><div class="callout__body"><ul><li>Matriks berordo $m\times n$ memiliki $m$ baris dan $n$ kolom; $a_{ij}$ berarti baris $i$, kolom $j$.</li><li>Matriks simetris memenuhi $A=A^T$; diagonal dan segitiga adalah kasus khusus yang sering muncul.</li><li>Penjumlahan dan pengurangan hanya untuk ordo yang sama, dilakukan entri demi entri.</li><li>$AB$ terdefinisi bila banyak kolom $A$ sama dengan banyak baris $B$; hasilnya berordo $m\times p$.</li><li>Perkalian matriks umumnya tidak komutatif.</li><li>$(AB)^T=B^TA^T$: urutan terbalik.</li></ul></div></aside></section>
+<nav class="dock" aria-label="Navigasi modul"><a class="btn" href="../index.html">← Daftar materi</a><span class="mid"><a class="btn" href="../../lab/kalkulator/index.html">Coba di Lab</a><a class="btn" href="../../latihan/sesi/index.html?m=1">Uji pemahamanmu</a></span><a class="btn btn--primary" href="../modul-02/index.html">Modul 2 →</a></nav>
+</article></div></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-cols">
+<div><h4>Materi</h4><a href="../../materi/index.html">Sepuluh modul</a><a href="../../rangkuman/index.html">Rangkuman rumus</a></div>
+<div><h4>Lab</h4><a href="../../lab/eliminasi/index.html">Lab Eliminasi</a><a href="../../lab/eigen/index.html">Penjelajah Eigen</a><a href="../../lab/kalkulator/index.html">Kalkulator Matriks</a></div>
+<div><h4>Latihan</h4><a href="../../latihan/index.html">Sesi per modul</a></div>
+</div>
+<div>© 2026 Aljabar Linear. Progres belajar hanya disimpan di perangkat ini.</div>
+</div></footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../assets/js/progress.js"></script>
+<script defer src="../../assets/js/theme.js"></script>
+<script defer src="../../assets/js/nav.js"></script>
+<script defer src="../../assets/js/math.js"></script>
+<script defer src="../../assets/data/modul-meta.js"></script>
+<script defer src="../../assets/js/tooltips.js"></script>
+<script defer src="../../assets/js/linalg.js"></script>
+<script defer src="../../assets/js/viz2d.js"></script>
+<script defer src="../../assets/js/widgets.js"></script>
+<script defer src="../../assets/js/widgets-modul.js"></script>
+</body>
+</html>
