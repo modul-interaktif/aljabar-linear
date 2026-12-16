@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalkulator Matriks · Aljabar Linear</title>
+<meta name="description" content="Operasi matriks dengan pecahan eksak, langkah, dan ekspor LaTeX.">
+<script>try{var t=JSON.parse(localStorage.getItem("alin:v1:theme"));document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Fraunces:opsz,wght,SOFT@9..144,600..700,0..100&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/lab.css">
+</head>
+<body>
+<a class="skip" href="#main">Lompat ke konten</a>
+<header class="site-header"><div class="wrap nav">
+<a class="logo" href="../../index.html"><i>[ ]</i>Aljabar Linear</a>
+<nav class="nav-links" id="nav-links" aria-label="Utama"><a href="../../materi/index.html">Materi</a><a href="../../lab/index.html" aria-current="page">Lab</a><a href="../../latihan/index.html">Latihan</a><a href="../../rangkuman/index.html">Rangkuman</a>
+<button class="icon-btn theme-btn" type="button" aria-pressed="false" aria-label="Ganti tema"><svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg><svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><span class="sr-only theme-label">Tema</span></button>
+</nav>
+<button class="icon-btn menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Buka menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main id="main" class="">
+
+<div class="wrap"><div class="mod-head"><span class="margin-note">Lab · berat ringan</span><h1>Kalkulator Matriks</h1><p class="lead">Operasi matriks dengan pecahan eksak, langkah, dan ekspor LaTeX.</p></div>
+<div class="lab-layout"><div class="stage" id="lab-stage"></div>
+<aside class="panel"><div id="lab-controls" class="panel"></div>
+<div class="grp"><h3>Apa yang sedang kamu lihat?</h3><p style="margin:0;font-size:.95rem">Perhitungan memakai pecahan eksak, sehingga hasil seperti 1/3 tidak dibulatkan. Tersedia langkah untuk RREF dan invers, serta ekspor LaTeX. Nilai eigen ditampilkan eksak bila rasional atau berbentuk akar; selain itu berupa pendekatan yang ditandai ≈.</p></div>
+<div class="grp coba"><h3>Coba ini</h3><ol><li>Hitung A×B dan B×A untuk contoh bawaan. Samakah hasilnya?</li><li>Hitung rank dan basis ruang nol matriks dari Modul 6.</li><li>Hitung nilai eigen untuk A = (0, −1; 1, 0).</li></ol></div>
+<div class="grp dipakai"><h3>Dipakai di</h3><ul><li><a href="../../materi/modul-01/index.html#perkalian">Modul 1 · Perkalian matriks</a></li><li><a href="../../materi/modul-06/index.html#ruang-nol">Modul 6 · Ruang nol</a></li><li><a href="../../materi/modul-09/index.html#persamaan-karakteristik">Modul 9 · Nilai eigen</a></li></ul></div>
+</aside></div></div>
+<nav class="actionbar" aria-label="Navigasi lab"><div class="wrap"><a class="btn" href="../gram-schmidt/index.html">← Bengkel Gram-Schmidt</a><a class="btn btn--ghost exit-s" href="../index.html">Semua lab</a><span class="mid"><a class="btn btn--ghost" href="../index.html">Keluar ke daftar lab</a><a class="btn" href="../../materi/modul-01/index.html#perkalian">Baca materinya (Modul 1)</a><a class="btn" href="../../latihan/index.html">Latihan</a></span><a class="btn btn--primary" href="../../latihan/index.html">Ke latihan →</a></div></nav>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-cols">
+<div><h4>Materi</h4><a href="../../materi/index.html">Sepuluh modul</a><a href="../../rangkuman/index.html">Rangkuman rumus</a></div>
+<div><h4>Lab</h4><a href="../../lab/eliminasi/index.html">Lab Eliminasi</a><a href="../../lab/eigen/index.html">Penjelajah Eigen</a><a href="../../lab/kalkulator/index.html">Kalkulator Matriks</a></div>
+<div><h4>Latihan</h4><a href="../../latihan/index.html">Sesi per modul</a></div>
+</div>
+<div>© 2026 Aljabar Linear. Progres belajar hanya disimpan di perangkat ini.</div>
+</div></footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../assets/js/progress.js"></script>
+<script defer src="../../assets/js/theme.js"></script>
+<script defer src="../../assets/js/nav.js"></script>
+<script defer src="../../assets/js/math.js"></script>
+<script defer src="../../assets/data/modul-meta.js"></script>
+<script defer src="../../assets/js/tooltips.js"></script>
+<script defer src="../../assets/js/linalg.js"></script>
+<script defer src="../../assets/js/viz2d.js"></script>
+<script defer src="../../assets/js/lab-common.js"></script>
+<script defer src="../../assets/js/lab-kalkulator.js"></script>
+</body>
+</html>
