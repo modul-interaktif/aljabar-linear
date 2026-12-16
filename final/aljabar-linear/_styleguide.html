@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Styleguide · Aljabar Linear</title>
+<meta name="description" content="Belajar aljabar linear: materi, lab simulasi, dan latihan soal.">
+<script>try{var t=JSON.parse(localStorage.getItem("alin:v1:theme"));document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Fraunces:opsz,wght,SOFT@9..144,600..700,0..100&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="./assets/css/tokens.css">
+<link rel="stylesheet" href="./assets/css/base.css">
+<link rel="stylesheet" href="./assets/css/components.css">
+</head>
+<body>
+<a class="skip" href="#main">Lompat ke konten</a>
+<header class="site-header"><div class="wrap nav">
+<a class="logo" href="./index.html"><i>[ ]</i>Aljabar Linear</a>
+<nav class="nav-links" id="nav-links" aria-label="Utama"><a href="./materi/index.html">Materi</a><a href="./lab/index.html">Lab</a><a href="./latihan/index.html">Latihan</a><a href="./rangkuman/index.html">Rangkuman</a>
+<button class="icon-btn theme-btn" type="button" aria-pressed="false" aria-label="Ganti tema"><svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg><svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><span class="sr-only theme-label">Tema</span></button>
+</nav>
+<button class="icon-btn menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Buka menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main id="main" class="">
+
+<div class="wrap"><section class="block"><span class="margin-note">Internal</span><h1>Styleguide</h1><p class="lead">Semua komponen. Ganti tema dengan tombol di navigasi untuk memeriksa mode terang dan gelap.</p>
+<h2>Tombol</h2><div class="row"><button class="btn btn--primary">Utama</button><button class="btn">Sekunder</button><button class="btn btn--ghost">Ghost</button><button class="btn btn--danger">Hapus</button><button class="btn" disabled>Nonaktif</button></div>
+<h2 style="margin-top:2rem">Chip dan status</h2><div class="row"><span class="chip chip--mudah">Mudah</span><span class="chip chip--sedang">Sedang</span><span class="chip chip--tantang">Tantang</span><span class="chip chip--selesai">Selesai</span></div>
+<h2 style="margin-top:2rem">Callout</h2><aside class="callout callout--intuisi"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span><b class="callout__title">Intuisi</b><div class="callout__body"><p>Contoh isi callout dengan rumus $a^2+b^2=c^2$.</p></div></aside><aside class="callout callout--definisi"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13"/></svg></span><b class="callout__title">Definisi</b><div class="callout__body"><p>Contoh isi callout dengan rumus $a^2+b^2=c^2$.</p></div></aside><aside class="callout callout--teorema"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><b class="callout__title">Teorema</b><div class="callout__body"><p>Contoh isi callout dengan rumus $a^2+b^2=c^2$.</p></div></aside><aside class="callout callout--contoh"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg></span><b class="callout__title">Contoh</b><div class="callout__body"><p>Contoh isi callout dengan rumus $a^2+b^2=c^2$.</p></div></aside><aside class="callout callout--awas"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18v.01"/></svg></span><b class="callout__title">Perhatikan</b><div class="callout__body"><p>Contoh isi callout dengan rumus $a^2+b^2=c^2$.</p></div></aside><aside class="callout callout--coba"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></span><b class="callout__title">Coba sendiri</b><div class="callout__body"><p>Contoh isi callout dengan rumus $a^2+b^2=c^2$.</p></div></aside><aside class="callout callout--rangkum"><span class="callout__ico"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><b class="callout__title">Ringkasan</b><div class="callout__body"><p>Contoh isi callout dengan rumus $a^2+b^2=c^2$.</p></div></aside>
+<h2 style="margin-top:2rem">Matriks</h2><p>$\begin{pmatrix}1&2\\3&4\end{pmatrix}$ dan versi HTML: <span class="matrix" style="grid-template-columns:repeat(2,auto)"><span class="c">1</span><span class="c">2</span><span class="c">3</span><span class="c">4</span></span></p>
+<h2 style="margin-top:2rem">Kartu</h2><div class="grid"><div class="card"><h3>Kartu</h3><p>Garis tegas dan stamp shadow.</p></div><a class="card card--modul" href="materi/modul-01/index.html" data-modul="1"><span class="n">01</span><span class="status" data-status></span><h3>Matriks Dasar</h3><p>Notasi, jenis-jenis matriks, transpos, dan operasi dasar.</p><span class="cap">±25 menit · Ada Lab · Ada Latihan</span></a></div>
+<h2 style="margin-top:2rem">Widget</h2><div class="widget" data-widget="det-slider"><span class="wtitle">Determinan sebagai luas</span></div>
+</section></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-cols">
+<div><h4>Materi</h4><a href="./materi/index.html">Sepuluh modul</a><a href="./rangkuman/index.html">Rangkuman rumus</a></div>
+<div><h4>Lab</h4><a href="./lab/eliminasi/index.html">Lab Eliminasi</a><a href="./lab/eigen/index.html">Penjelajah Eigen</a><a href="./lab/kalkulator/index.html">Kalkulator Matriks</a></div>
+<div><h4>Latihan</h4><a href="./latihan/index.html">Sesi per modul</a></div>
+</div>
+<div>© 2026 Aljabar Linear. Progres belajar hanya disimpan di perangkat ini.</div>
+</div></footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="./assets/js/progress.js"></script>
+<script defer src="./assets/js/theme.js"></script>
+<script defer src="./assets/js/nav.js"></script>
+<script defer src="./assets/js/math.js"></script>
+<script defer src="./assets/data/modul-meta.js"></script>
+<script defer src="./assets/js/tooltips.js"></script>
+<script defer src="./assets/js/linalg.js"></script>
+<script defer src="./assets/js/viz2d.js"></script>
+<script defer src="./assets/js/lab-common.js"></script>
+<script defer src="./assets/js/widgets.js"></script>
+<script defer src="./assets/js/widgets-modul.js"></script>
+</body>
+</html>
