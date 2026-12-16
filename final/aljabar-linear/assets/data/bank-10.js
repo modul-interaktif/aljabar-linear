@@ -1,0 +1,19 @@
+(function () {
+  "use strict";
+  var ALIN = (window.ALIN = window.ALIN || { bank: {} }), la = ALIN.la, F = la.F, M = la.M, bu = ALIN.bu, Q = bu.Q, pm = bu.pm;
+  ALIN.bank[10] = [
+    Q("m10-001", "mudah", "mcq", 10, "definisi", "Pemetaan linear", { prompt: "Manakah pemetaan yang linear?", options: ["$T(x,y)=(x+y,\\,2x)$", "$T(x,y)=(x+1,\\,y)$", "$T(x,y)=(xy,\\,x)$", "$T(x,y)=(x^2,\\,y)$"], answer: 0, solution: "Hanya pilihan pertama yang berupa kombinasi linear tanpa konstanta dan tanpa suku non-linear." }),
+    Q("m10-002", "mudah", "matrix", 10, "matriks-standar", "Matriks standar", { prompt: "Tentukan matriks standar $T(x,y)=(2x+y,\\,x-3y)$.", answer: [["2", "1"], ["1", "-3"]], hints: ["Kolom ke-$j$ adalah $T(\\mathbf{e}_j)$."], solution: "$T(1,0)=(2,1)$ dan $T(0,1)=(1,-3)$ sebagai kolom." }),
+    Q("m10-003", "mudah", "tf", 10, "definisi", "Sifat dasar", { prompt: "Untuk setiap transformasi linear $T$, berlaku $T(\\mathbf{0})=\\mathbf{0}$.", answer: true, solution: "$T(\\mathbf{0})=T(0\\cdot\\mathbf{u})=0\\cdot T(\\mathbf{u})=\\mathbf{0}$." }),
+    Q("m10-004", "mudah", "number", 10, "matriks-standar", "Determinan rotasi", { prompt: "Berapa determinan matriks rotasi $90^\\circ$, $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$?", answer: "1", solution: "$0\\cdot0-(-1)(1)=1$: rotasi tidak mengubah luas." }),
+    Q("m10-005", "sedang", "matrix", 10, "matriks-standar", "Bayangan vektor", { gen: function (r) {
+      var A = bu.rmat(r, 2, 2, -3, 4), x = [r.int(-3, 4), r.int(-3, 4)], y = M.mul(M.from(A), M.from([[x[0]], [x[1]]]));
+      return { prompt: "Transformasi $T$ memiliki matriks standar $" + pm(A) + "$. Tentukan $T(" + x[0] + "," + x[1] + ")$ sebagai kolom.", answer: y.map(function (row) { return [F.str(row[0])]; }), solution: "Kalikan matriks dengan vektor: $(" + y.map(function (q) { return F.str(q[0]); }).join(",") + ")$." };
+    }, prompt: "", answer: [["0"], ["0"]], hints: ["Hitung $A\\mathbf{x}$."], solution: "" }),
+    Q("m10-006", "sedang", "number", 10, "kernel", "Kernel", { prompt: "$T(x,y,z)=(x+y,\\,y+z)$. Berapa dimensi $\\ker T$?", answer: "1", hints: ["Matriksnya $2\\times3$ dengan rank 2."], solution: "Nulitas $=3-2=1$; kernelnya dibangun oleh $(1,-1,1)$." }),
+    Q("m10-007", "sedang", "matrix", 10, "komposisi", "Komposisi", { prompt: "$T_1$ memiliki matriks $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ dan $T_2$ memiliki $\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}$. Tentukan matriks $T_2\\circ T_1$.", answer: [["0", "-2"], ["1", "0"]], hints: ["Matriks komposisi adalah $A_2A_1$."], lab: { href: "../../lab/transformasi/index.html?A=0,-2;1,0", label: "Lihat di Taman Transformasi" }, solution: "$A_2A_1=\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}=\\begin{pmatrix}0&-2\\\\1&0\\end{pmatrix}$." }),
+    Q("m10-008", "sedang", "mcq", 10, "komposisi", "Urutan komposisi", { prompt: "Pada $A_2A_1\\mathbf{x}$, transformasi mana yang bekerja lebih dulu pada $\\mathbf{x}$?", options: ["$A_1$", "$A_2$", "Keduanya bersamaan", "Bergantung pada $\\mathbf{x}$"], answer: 0, solution: "Matriks yang paling dekat dengan $\\mathbf{x}$ bekerja lebih dulu: $A_1$." }),
+    Q("m10-009", "tantang", "number", 10, "komposisi", "Faktor luas", { prompt: "Kotak satuan ditransformasikan oleh $\\begin{pmatrix}3&1\\\\2&4\\end{pmatrix}$. Berapa luas bayangannya?", answer: "10", hints: ["Luas dikalikan $|\\det|$."], solution: "$\\det=12-2=10$." }),
+    Q("m10-010", "tantang", "tf", 10, "kernel", "Satu-satu", { prompt: "$T(x,y)=(x+y,\\,2x+2y)$ adalah pemetaan satu-satu.", answer: false, reasons: ["Kernelnya memuat vektor tak nol $(1,-1)$.", "Determinan matriksnya 1.", "Matriksnya persegi."], reasonAnswer: 0, hints: ["Cari vektor tak nol yang dipetakan ke $(0,0)$."], solution: "$T(1,-1)=(0,0)$, jadi $\\ker T\\ne\\{\\mathbf{0}\\}$ dan $T$ tidak satu-satu. Determinannya sebenarnya 0." }),
+  ];
+})();
