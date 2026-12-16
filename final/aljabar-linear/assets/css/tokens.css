@@ -1,0 +1,152 @@
+/* Aljabar Linear — design tokens (primitive → semantic → component).
+   Satu-satunya berkas yang boleh memuat nilai hex. */
+:root {
+  /* Krem / kertas */
+  --cream-50:  #FFFBF0;
+  --cream-100: #FBF4E4;
+  --cream-200: #F3E8CF;
+  --cream-300: #E2D3B0;
+  /* Cokelat / tinta */
+  --brown-300: #A38A6A;
+  --brown-500: #6A5640;
+  --brown-700: #3F2D1C;
+  --brown-900: #2A1C10;
+  /* Madu / oker */
+  --honey-300: #F8D88A;
+  --honey-500: #F2B84B;
+  --honey-700: #8A5200;
+  /* Kopi (gelap) */
+  --coffee-900: #1F1710;
+  --coffee-800: #2A2018;
+  --coffee-700: #352A20;
+  --coffee-600: #40332A;
+  --coffee-500: #5A4833;
+  --sand-100: #F4EAD5;
+  --sand-400: #C4B394;
+  /* Warna sumbu & semantik, versi terang */
+  --terra-600: #B8431F;
+  --olive-600: #5B7424;
+  --blue-600:  #2A6A8A;
+  --plum-600:  #8A3F6B;
+  --ok-600:    #4B7A1F;
+  --err-600:   #B3321F;
+  /* Warna sumbu & semantik, versi gelap */
+  --terra-300: #F29470;
+  --olive-300: #B3CC74;
+  --blue-300:  #7DBEDC;
+  --plum-300:  #DD97C0;
+  --ok-300:    #A3CF6B;
+  --err-300:   #F5917E;
+  /* Netral murni untuk teks di atas swatch */
+  --white: #FFFFFF;
+  --black-shadow: rgba(0, 0, 0, .55);
+
+  /* Spasi (basis 4px) */
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
+  --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4.5rem; --space-9: 6rem;
+
+  /* Radius */
+  --radius-s: 6px; --radius-m: 12px; --radius-l: 20px; --radius-pill: 999px;
+
+  /* Tipografi */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-hero: clamp(2.6rem, 6vw, 4.6rem);
+  --fs-h1: clamp(2rem, 4vw, 3rem);
+  --fs-h2: clamp(1.5rem, 2.6vw, 2rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1.0625rem;
+  --fs-small: .875rem;
+  --fs-mono: .95rem;
+
+  /* Motion */
+  --dur-fast: 120ms; --dur-base: 200ms; --dur-slow: 340ms;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+}
+
+/* ---- Semantic: gelap hangat (DEFAULT) ---- */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --bg:            var(--coffee-800);
+  --bg-sunken:     var(--coffee-900);
+  --surface:       var(--coffee-700);
+  --surface-raised:var(--coffee-600);
+  --text:          var(--sand-100);
+  --text-muted:    var(--sand-400);
+  --border:        var(--coffee-500);
+  --border-strong: var(--sand-400);
+  --grid-line:     rgba(244, 234, 213, .07);
+  --margin-line:   rgba(242, 148, 112, .35);
+
+  --accent:        var(--honey-500);
+  --on-accent:     var(--brown-900);
+  --accent-text:   var(--honey-500);
+  --accent-soft:   color-mix(in srgb, var(--honey-500) 16%, var(--coffee-700));
+
+  --axis-x: var(--terra-300);  --axis-y: var(--olive-300);  --axis-z: var(--blue-300);
+  --vec-a:  var(--plum-300);   --vec-b:  var(--blue-300);   --vec-result: var(--sand-100);
+
+  --ok: var(--ok-300);  --err: var(--err-300);  --info: var(--blue-300);
+  --focus-ring: 0 0 0 3px var(--coffee-800), 0 0 0 6px var(--honey-500);
+
+  --shadow-stamp: 4px 4px 0 var(--honey-500);
+  --shadow-stamp-soft: 3px 3px 0 var(--coffee-900);
+  --shadow-btn: 3px 3px 0 var(--border-strong);
+  --shadow-lift: 0 10px 24px -12px var(--black-shadow);
+}
+
+/* ---- Semantic: terang krem (opsional) ---- */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg:            var(--cream-100);
+  --bg-sunken:     var(--cream-200);
+  --surface:       var(--cream-50);
+  --surface-raised:var(--white);
+  --text:          var(--brown-900);
+  --text-muted:    var(--brown-500);
+  --border:        var(--cream-300);
+  --border-strong: var(--brown-700);
+  --grid-line:     rgba(106, 86, 64, .10);
+  --margin-line:   rgba(184, 67, 31, .35);
+
+  --accent:        var(--honey-500);
+  --on-accent:     var(--brown-900);
+  --accent-text:   var(--honey-700);
+  --accent-soft:   color-mix(in srgb, var(--honey-500) 22%, var(--cream-50));
+
+  --axis-x: var(--terra-600);  --axis-y: var(--olive-600);  --axis-z: var(--blue-600);
+  --vec-a:  var(--plum-600);   --vec-b:  var(--blue-600);   --vec-result: var(--brown-900);
+
+  --ok: var(--ok-600);  --err: var(--err-600);  --info: var(--blue-600);
+  --focus-ring: 0 0 0 3px var(--cream-50), 0 0 0 6px var(--brown-900);
+
+  --shadow-stamp: 4px 4px 0 var(--brown-900);
+  --shadow-stamp-soft: 3px 3px 0 var(--cream-300);
+  --shadow-btn: 3px 3px 0 var(--brown-700);
+  --shadow-lift: 0 10px 24px -12px rgba(42, 28, 16, .35);
+}
+
+/* ---- Component tokens ---- */
+:root {
+  --card-bg: var(--surface);
+  --card-border: 1.5px solid var(--border-strong);
+  --card-radius: var(--radius-m);
+  --card-shadow: var(--shadow-stamp);
+  --card-pad: var(--space-5);
+
+  --btn-radius: var(--radius-pill);
+  --btn-pad: .7rem 1.25rem;
+  --btn-primary-bg: var(--accent);
+  --btn-primary-fg: var(--on-accent);
+
+  --input-bg: var(--surface);
+  --input-border: 1.5px solid var(--border-strong);
+  --input-radius: var(--radius-s);
+
+  --prose-max: 74ch;
+  --page-max: 1560px;
+  --nav-h: 64px;
+}
