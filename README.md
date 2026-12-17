@@ -5,12 +5,13 @@ Situs belajar aljabar linear yang bisa dibaca, dicoba, dan diuji, semuanya di sa
 ## Identitas
 
 | | |
-| Nama | Rakhi Nathan Bertantra |
-| NPM | 140810250060 |
-| Program studi | Teknik Infomatika |
-| Perguruan tinggi | Universitas Padjadjaran |
-| Mata kuliah | Aljabar Linear |
-| Kelas | A |
+| :--- | :--- |
+| **Nama** | Rakhi Nathan Bertantra |
+| **NPM** | 140810250060 |
+| **Program Studi** | Teknik Informatika |
+| **Perguruan Tinggi** | Universitas Padjadjaran |
+| **Mata Kuliah** | Aljabar Linear |
+| **Kelas** | A |
 
 ## Latar belakang
 
