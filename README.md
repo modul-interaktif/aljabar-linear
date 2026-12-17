@@ -5,7 +5,6 @@ Situs belajar aljabar linear yang bisa dibaca, dicoba, dan diuji, semuanya di sa
 ## Identitas
 
 | | |
-|---|---|
 | Nama | Rakhi Nathan Bertantra |
 | NPM | 140810250060 |
 | Program studi | Teknik Infomatika |
