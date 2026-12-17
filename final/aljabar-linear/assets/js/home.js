@@ -25,7 +25,7 @@
     host.appendChild(cv); host.appendChild(mat);
     var p = ALIN.viz.plane(cv, { range: 4, snap: true, snapStep: 0.5 }); p.handles = [{ x: 2, y: 1, color: "accent" }];
     p.onDraw = function () { var x = p.handles[0].x, y = p.handles[0].y; p.polygon([[0, 0], [x, y], [x - y, x + y], [-y, x]], "accent", "accent-text", 0.22); p.arrow(0, 0, x, y, "axis-x", "", 3); p.arrow(0, 0, -y, x, "axis-y", "", 3); p.polygon([[0, 0], [1, 0], [1, 1], [0, 1]], null, "text-muted", 0); };
-    function upd() { var x = p.handles[0].x, y = p.handles[0].y; mat.innerHTML = "<span class=\"cap\">A =</span>" + ALIN.la.T.matHTML(ALIN.la.M.from([[x, -y], [y, x]])) + "<span class=\"cap\">det A = " + (x * x + y * y) + "</span><span class=\"cap\">‖v‖ ≈ " + Math.hypot(x, y).toFixed(2).replace(".", ",") + "</span>"; p.invalidate(); }
+    function upd() { var x = p.handles[0].x, y = p.handles[0].y; mat.innerHTML = "<span class=\"cap\">A =</span>" + ALIN.la.T.matHTML(ALIN.la.M.from([[x, -y], [y, x]])) + "<span class=\"cap\">det A = " + String(x * x + y * y).replace(".", ",") + "</span><span class=\"cap\">‖v‖ ≈ " + Math.hypot(x, y).toFixed(2).replace(".", ",") + "</span>"; p.invalidate(); }
     p.onchange = upd; upd();
   }
   function reset() {
