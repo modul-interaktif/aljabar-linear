@@ -11,7 +11,21 @@
     try { history.replaceState(null, "", location.pathname + location.search + "#" + id); } catch (x) {}
     if (t.setAttribute) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
   });
+  /* Tombol "Kembali ke Motif": hanya muncul saat situs dibuka lewat portal (jalur /api/modules/...). */
+  var MOTIF_URL = "https://modul-interaktif-two.vercel.app/";
+  function motifLink(cls, text) {
+    var a = document.createElement("a"); a.className = cls; a.href = MOTIF_URL; a.target = "_top"; a.rel = "noopener";
+    a.textContent = text; a.setAttribute("data-motif", "1"); return a;
+  }
+  function addMotifButtons() {
+    if (!/\/api\/modules\//.test(location.pathname) || document.querySelector("[data-motif]")) return;
+    var links = document.querySelector(".nav-links"); if (links) links.insertBefore(motifLink("motif-back", "\u2190 Kembali ke Motif"), links.firstChild);
+    var mid = document.querySelector(".actionbar .mid"); if (mid) mid.insertBefore(motifLink("btn btn--ghost", "Kembali ke Motif"), mid.firstChild);
+    var exit = document.querySelector(".actionbar .exit-s"); if (exit && exit.parentNode) exit.parentNode.insertBefore(motifLink("btn btn--ghost exit-s motif-s", "Motif"), exit);
+    var f = document.querySelector(".site-footer .wrap, .site-footer"); if (f) { var p = document.createElement("p"); p.className = "cap"; p.appendChild(motifLink("motif-back", "\u2190 Kembali ke Motif")); f.appendChild(p); }
+  }
   document.addEventListener("DOMContentLoaded", function () {
+    addMotifButtons();
     var mb = document.querySelector(".menu-btn"), links = document.querySelector(".nav-links");
     if (mb && links) {
       mb.addEventListener("click", function () { var o = links.classList.toggle("open"); mb.setAttribute("aria-expanded", o ? "true" : "false"); });
